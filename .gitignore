@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+tsconfig.tsbuildinfo
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Extracted reference documentation & archived zips (kept local only)
+smart_ambulance_response/
+*.zip
+
+# Testing & logs
+coverage/
+playwright-report/
+test-results/
+*.log
+npm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
