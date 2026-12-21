@@ -16,6 +16,9 @@ tsconfig.tsbuildinfo
 
 # Extracted reference documentation & archived zips (kept local only)
 smart_ambulance_response/
+PROJECT_SPEC.md
+docs/
+planning/
 *.zip
 
 # Testing & logs
