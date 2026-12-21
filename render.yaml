@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-ambulance-1
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "true"
+      - key: ROUTES_PROVIDER
+        value: "mock"
+      - key: LOCATION_STALE_SECONDS
+        value: "90"
+      - key: ASSIGNMENT_ACK_TIMEOUT_SECONDS
+        value: "60"
+      - key: DEMO_SERVICE_RADIUS_KM
+        value: "20"

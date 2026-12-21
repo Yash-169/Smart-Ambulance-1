@@ -23,6 +23,32 @@ Open `http://localhost:3000`. With `DEMO_MODE=true` and `ROUTES_PROVIDER=mock`, 
 
 To connect a live Supabase project, fill `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`, and apply `supabase/migrations/0001_initial_schema.sql` and `supabase/seed.sql`.
 
+## Free Hosting (Render & Vercel)
+
+This repository includes deployment configs for both **Render** (`render.yaml`) and **Vercel** (`vercel.json`), plus a healthcheck endpoint at `GET /api/health`.
+
+### Option A: Render (Recommended for In-Memory Demo Mode)
+
+Render runs a single persistent Node.js server (`npm run start`), so the synthetic in-memory demo store works seamlessly across requests without needing an external database.
+
+1. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint** (or **Web Service**).
+2. Connect the GitHub repository `Yash-169/Smart-Ambulance-1`.
+3. Render automatically detects `render.yaml`:
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm run start`
+   - **Health Check Path:** `/api/health`
+   - **Plan:** `free`
+4. Deploy and open your `*.onrender.com` URL.
+
+### Option B: Vercel (Free Hobby Tier)
+
+1. Import `Yash-169/Smart-Ambulance-1` in [Vercel](https://vercel.com/new).
+2. Set environment variables (minimum for demo):
+   - `DEMO_MODE=true`
+   - `ROUTES_PROVIDER=mock`
+   - `NEXT_PUBLIC_APP_URL=https://<your-app>.vercel.app`
+3. Deploy. Note that Vercel uses serverless functions, so for persistent multi-user state across cold starts, connect a free **Supabase** project (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) and apply `supabase/migrations/0001_initial_schema.sql`.
+
 ## Verification Commands
 
 ```bash
